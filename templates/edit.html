@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Edit Collection - LinkList{% endblock %}
+{% block content %}
+<nav class="navbar bg-base-100 shadow">
+  <div class="flex-1"><a class="btn btn-ghost text-xl" href="/dashboard">LinkList</a></div>
+  <div class="flex-none">
+    <a href="/{{ collection.username }}/{{ collection.slug }}" target="_blank" class="btn btn-secondary">👁️ View Live</a>
+    <a href="/dashboard" class="btn btn-secondary">← Dashboard</a>
+  </div>
+</nav>
+<div class="container max-w-3xl mx-auto p-4">
+  <div class="bg-base-100 rounded-xl shadow p-4">
+    <h2 class="text-xl font-semibold mb-4">Edit Collection</h2>
+    <div class="bg-base-200 p-3 rounded mb-4">
+      <strong>Public URL:</strong>
+      <a href="/{{ collection.username }}/{{ collection.slug }}" target="_blank">{{ request.url_root }}{{ collection.username }}/{{ collection.slug }}</a>
+    </div>
+    <form hx-post="/edit/{{ collection.id }}" hx-target="#result" hx-swap="innerHTML" class="space-y-4">
+      <div class="form-control">
+        <label class="label"><span class="label-text">Collection Title *</span></label>
+        <input type="text" name="title" value="{{ collection.title }}" required class="input input-bordered w-full" />
+      </div>
+      <div class="form-control">
+        <label class="label"><span class="label-text">Description (optional)</span></label>
+        <textarea name="description" placeholder="Tell people about your collection..." class="textarea textarea-bordered w-full">{{ collection.description or '' }}</textarea>
+      </div>
+      <div class="form-control">
+        <label class="label"><span class="label-text">🎥 Auto-fill from YouTube Video</span></label>
+        <div id="youtube_url_row" class="join w-full">
+          <input type="url" name="youtube_url" value="{{ collection.video_url or '' }}" placeholder="https://youtube.com/watch?v=..." class="input input-bordered join-item w-full" />
+          <button type="button" class="btn btn-success join-item" hx-post="/analyze-htmx" hx-target="#products" hx-swap="innerHTML">🔍 Analyze Video</button>
+        </div>
+        <small class="opacity-70">Enter a YouTube URL to automatically find products and links</small>
+        <div id="analysis-status" class="hidden mt-4"></div>
+      </div>
+      <div>
+        <label class="label"><span class="label-text">Products *</span></label>
+        <div id="products">
+          {% for product in collection.products %}
+            {% include '_product_item.html' set product=product, product_number=loop.index %}
+          {% endfor %}
+        </div>
+        <button type="button" class="btn btn-accent mt-3" hx-get="/add-product" hx-target="#products" hx-swap="beforeend" hx-include="closest form">+ Add Product</button>
+      </div>
+      <div class="flex justify-end">
+        <button type="submit" class="btn btn-primary">Update Collection</button>
+      </div>
+    </form>
+    <div id="result" class="mt-4"></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+{% endblock %}

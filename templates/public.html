@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block title %}{{ collection.title }} by @{{ collection.username }}{% endblock %}
+{% block head_extra %}
+{% set default_description = 'Check out ' ~ (collection.title or 'Collection') ~ ' - a curated product collection by @' ~ (collection.username or 'user') %}
+<meta name="description" content="{{ collection.description or default_description }}">
+{% endblock %}
+{% block content %}
+<div class="p-4">
+  <div class="max-w-2xl mx-auto">
+    <div class="card bg-base-100 shadow-xl">
+      <div class="card-body items-center text-center">
+        <h1 class="card-title text-2xl">{{ collection.title }}</h1>
+        <div class="opacity-70">Curated by <a href="/{{ collection.username }}" class="link">@{{ collection.username }}</a></div>
+        {% if collection.video_url %}
+        <a href="{{ collection.video_url }}" target="_blank" class="btn btn-outline">🎥 Watch the original video</a>
+        {% endif %}
+      </div>
+    </div>
+    {% if collection.description %}
+    <div class="alert mt-4"><span>{{ collection.description }}</span></div>
+    {% endif %}
+    <div class="mt-4 space-y-3">
+      {% for p in collection.products %}
+      <div class="card bg-base-100 shadow">
+        <div class="card-body p-4">
+          <div class="flex items-center gap-3">
+            <div class="badge badge-primary badge-lg">{{ loop.index }}</div>
+            <div class="flex-1">
+              <h3 class="font-semibold">{{ p.product }}</h3>
+              <p class="opacity-70 text-sm">Available at {{ p.source }}</p>
+            </div>
+            <div>
+              <a href="{{ p.url }}" target="_blank" class="btn btn-sm btn-secondary">View →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <footer class="footer footer-center bg-base-100 text-base-content rounded p-4 mt-6">
+      <aside>
+        <p>👁️ {{ collection.views }} views • Created {{ collection.created_at[:10] }}</p>
+        <div class="flex gap-2 mt-4">
+            <button id="copy-url-btn" class="btn btn-secondary">Copy URL</button>
+            <button id="share-btn" class="btn btn-accent">Share</button>
+        </div>
+        <a href="/" class="btn btn-primary mt-2">Create Your Own Collection</a>
+      </aside>
+    </footer>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+    document.getElementById('copy-url-btn').addEventListener('click', () => {
+        navigator.clipboard.writeText(window.location.href).then(() => {
+            const btn = document.getElementById('copy-url-btn');
+            btn.textContent = 'Copied!';
+            setTimeout(() => {
+                btn.textContent = 'Copy URL';
+            }, 2000);
+        });
+    });
+
+    document.getElementById('share-btn').addEventListener('click', () => {
+        if (navigator.share) {
+            navigator.share({
+                title: document.title,
+                url: window.location.href,
+            }).catch(console.error);
+        } else {
+            // Fallback for browsers that don't support the Web Share API
+            alert('Sharing is not supported on this browser, but you can copy the URL.');
+        }
+    });
+</script>
+{% endblock %}

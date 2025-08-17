@@ -1,0 +1,26 @@
+<div class="grid gap-4" id="collections-grid">
+  {% if not collections %}
+    <div class="alert"><span>No collections yet.</span><a class="link" href="/create">Create your first one!</a></div>
+  {% else %}
+    {% for c in collections %}
+    <div class="card bg-base-100 shadow">
+      <div class="card-body">
+        <div class="flex items-center justify-between">
+          <h3 class="card-title">{{ c.title }}</h3>
+          <div class="badge {{ 'badge-accent' if c.is_public else 'badge-ghost' }}">{{ '🌐 Public' if c.is_public else '🔒 Private' }}</div>
+        </div>
+        <div class="text-sm opacity-70">Views: {{ c.views }} • Updated: {{ c.updated_at[:10] }}</div>
+        <div class="card-actions justify-end">
+          <a href="/{{ username }}/{{ c.slug }}" target="_blank" class="btn btn-secondary btn-sm">View</a>
+          <a href="/edit/{{ c.id }}" class="btn btn-warning btn-sm">Edit</a>
+          <button hx-delete="/delete-collection/{{ c.id }}"
+                  hx-target="#collections-grid"
+                  hx-swap="outerHTML"
+                  hx-confirm="Are you sure you want to delete this collection?"
+                  class="btn btn-error btn-sm">Delete</button>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  {% endif %}
+</div>

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}@{{ username }} - LinkList{% endblock %}
+{% block content %}
+<div class="min-h-screen p-4">
+  <div class="container max-w-3xl mx-auto">
+    <div class="bg-base-100 p-8 rounded-2xl text-center shadow">
+      <h1 class="text-3xl font-semibold">{{ user.username }}</h1>
+      <div class="opacity-80">@{{ username }}</div>
+      <p class="mt-2">Product collections and recommendations</p>
+    </div>
+    <div class="mt-4 grid gap-4">
+      {% if not user.public_collections %}
+      <div class="bg-base-100 p-6 rounded-xl text-center shadow">No public collections yet.</div>
+      {% else %}
+        {% for c in user.public_collections %}
+        <div class="card bg-base-100 shadow">
+          <div class="card-body">
+            <h3 class="card-title"><a class="link" href="/{{ username }}/{{ c.slug }}">{{ c.title }}</a></h3>
+            {% if c.description %}<p class="opacity-70">{{ c.description }}</p>{% endif %}
+            <div class="text-sm opacity-70">👁️ {{ c.views }} views • 📅 {{ c.created_at[:10] }}</div>
+          </div>
+        </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+    <div class="text-center mt-6"><a href="/" class="btn btn-primary">Create Your Own Collections</a></div>
+  </div>
+</div>
+{% endblock %}

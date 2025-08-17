@@ -1,0 +1,22 @@
+<div class="card bg-base-100 shadow product-item">
+  <div class="card-body p-4">
+    <div class="flex items-start gap-3">
+      <div class="badge badge-primary badge-lg product-number mt-2">{{ product_number }}</div>
+      <div class="flex-1">
+        <div class="form-control mb-2">
+          <label class="label"><span class="label-text">Product name</span></label>
+          <input type="text" placeholder="Product name" name="product-name" class="product-name input input-bordered w-full" value="{{ product.product or '' }}" required>
+        </div>
+        <div class="form-control mb-2">
+          <label class="label"><span class="label-text">Source</span></label>
+          <input type="text" placeholder="Source (e.g., Amazon, Target)" name="product-source" class="product-source input input-bordered w-full" value="{{ product.source or '' }}" required>
+        </div>
+        <div class="form-control">
+          <label class="label"><span class="label-text">Product URL</span></label>
+          <input type="url" placeholder="Product URL" name="product-url" class="product-url input input-bordered w-full" value="{{ product.url or '' }}" required>
+        </div>
+      </div>
+      <button type="button" class="btn btn-error btn-xs remove-product mt-8" hx-post="/remove-product" hx-target="closest .product-item" hx-swap="outerHTML">&times;</button>
+    </div>
+  </div>
+</div>

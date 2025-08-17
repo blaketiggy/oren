@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Register - LinkList{% endblock %}
+{% block content %}
+<div class="min-h-screen flex items-center justify-center p-4">
+  <div class="card bg-base-100 shadow-xl w-full max-w-md">
+    <div class="card-body">
+      <h2 class="card-title justify-center">Create account</h2>
+      <form method="POST" class="space-y-4">
+        <div class="form-control">
+          <label class="label"><span class="label-text">Username</span></label>
+          <input type="text" name="username" required class="input input-bordered w-full" />
+        </div>
+        <div class="form-control">
+          <label class="label"><span class="label-text">Email</span></label>
+          <input type="email" name="email" required class="input input-bordered w-full" />
+        </div>
+        <div class="form-control">
+          <label class="label"><span class="label-text">Password</span></label>
+          <input type="password" name="password" required class="input input-bordered w-full" />
+        </div>
+        <button type="submit" class="btn btn-primary w-full">Register</button>
+      </form>
+      <div class="text-center pt-2">Already have an account? <a class="link" href="/login">Login</a></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

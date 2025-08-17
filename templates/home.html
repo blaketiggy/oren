@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}LinkList - Curate and share product collections{% endblock %}
+{% block content %}
+<div class="min-h-screen flex flex-col">
+  <div class="hero bg-base-100">
+    <div class="hero-content text-center">
+      <div class="max-w-xl">
+        <h1 class="text-4xl font-bold">Curate and share product collections</h1>
+        <p class="py-6">Create beautiful link pages for your favorite products and share them with your audience.</p>
+        <div class="flex flex-col sm:flex-row gap-2 justify-center">
+          <a class="btn btn-primary" href="/register">Get Started</a>
+          <a class="btn" href="/login">Login</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="footer footer-center bg-base-100 text-base-content p-4 mt-auto">
+    <aside>
+      <p>Built with Flask + DaisyUI</p>
+    </aside>
+  </footer>
+</div>
+{% endblock %}

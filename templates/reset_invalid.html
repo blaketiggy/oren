@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Reset Password - LinkList{% endblock %}
+{% block content %}
+<div class="p-4">
+  <div class="max-w-xl mx-auto">
+    <div class="card bg-base-100 shadow">
+      <div class="card-body">
+        <h2 class="card-title">Invalid or expired link</h2>
+        <p class="opacity-80">Your password reset link is invalid or has expired. Please request a new one.</p>
+        <div class="card-actions justify-end">
+          <a href="/forgot-password" class="btn btn-primary">Request a new reset link</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

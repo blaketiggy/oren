@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Login - LinkList{% endblock %}
+{% block content %}
+<div class="min-h-screen flex items-center justify-center p-4">
+  <div class="card bg-base-100 shadow-xl w-full max-w-md">
+    <div class="card-body">
+      <h2 class="card-title justify-center">Login</h2>
+      {% with messages = get_flashed_messages() %}
+      {% if messages %}
+      <div class="space-y-2">
+        {% for message in messages %}
+        <div class="alert alert-error"><span>{{ message }}</span></div>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% endwith %}
+      <form method="POST" class="space-y-4">
+        <div class="form-control">
+          <label class="label"><span class="label-text">Username</span></label>
+          <input type="text" name="username" required class="input input-bordered w-full" />
+        </div>
+        <div class="form-control">
+          <label class="label"><span class="label-text">Password</span></label>
+          <input type="password" name="password" required class="input input-bordered w-full" />
+        </div>
+        <button type="submit" class="btn btn-primary w-full">Login</button>
+      </form>
+      <div class="text-center pt-2">Don't have an account? <a class="link" href="/register">Sign up</a></div>
+      <div class="text-center"><a class="link" href="/forgot-password">Forgot your password?</a></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
